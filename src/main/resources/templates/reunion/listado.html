@@ -4,46 +4,9 @@
     <body>
 
         <header th:replace="~{general/plantilla :: header}"></header>
-        <nav th:replace="~{general/plantilla :: navbar}"></nav>
 
-        <section th:replace="~{reunion/fragmentos :: agregarReunion}"></section>
-
-        <section class="container mt-4">
-
-            <div class="card">
-                <div class="card-header bg-success text-white">
-                    <h4>Listado de Reuniones</h4>
-                </div>
-
-                <div class="card-body">
-
-                    <table class="table table-hover">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <th>Título</th>
-                                <th>Fecha</th>
-                                <th>Hora</th>
-                                <th>Sala</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            <tr th:each="r : ${reuniones}">
-                                <td th:text="${r.idReunion}"></td>
-                                <td th:text="${r.titulo}"></td>
-                                <td th:text="${r.fecha}"></td>
-                                <td th:text="${r.hora}"></td>
-                                <td th:text="${r.sala.nombre}"></td>
-                            </tr>
-
-                        </tbody>
-                    </table>
-
-                </div>
-            </div>
-
-        </section>
+        <section th:replace="~{reunion/fragmentos :: agregar}"></section>
+        <section th:replace="~{reunion/fragmentos :: listado}"></section>
 
         <footer th:replace="~{general/plantilla :: footer}"></footer>
 
