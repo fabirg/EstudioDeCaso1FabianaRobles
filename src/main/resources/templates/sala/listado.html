@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/plantilla :: head}"></head>
+    <body>
+
+        <header th:replace="~{general/plantilla :: header}"></header>
+        <nav th:replace="~{general/plantilla :: navbar}"></nav>
+
+        <section th:replace="~{sala/fragmentos :: agregarSala}"></section>
+
+        <section class="container mt-4">
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>Listado de Salas</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Capacidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr th:each="s : ${salas}">
+                                <td th:text="${s.idSala}"></td>
+                                <td th:text="${s.nombre}"></td>
+                                <td th:text="${s.capacidad}"></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </section>
+
+        <footer th:replace="~{general/plantilla :: footer}"></footer>
+
+    </body>
+</html>

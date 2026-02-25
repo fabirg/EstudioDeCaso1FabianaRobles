@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+        <section th:fragment="agregarSala">
+
+            <div class="container mt-4">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalSala">
+                    Registrar Nueva Sala
+                </button>
+            </div>
+
+            <div class="modal fade" id="modalSala">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <form th:action="@{/salas/guardar}" method="post" th:object="${sala}">
+
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title">Registro de Sala</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <div class="modal-body">
+
+                                <div class="mb-3">
+                                    <label>Nombre</label>
+                                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label>Capacidad</label>
+                                    <input type="number" th:field="*{capacidad}" min="1" class="form-control" required>
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </body>
+</html>
